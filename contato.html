@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastre-se - Hotel Aurora</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="container">
+<section class="section">
+
+<header class="d-flex justify-content-center align-items-center py-3 border-bottom">
+  <a href="index.html" class="text-decoration-none text-white fs-4 fw-bold me-3">Hotel Aurora</a>
+  <ul class="nav nav-pills"> 
+    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+    <li class="nav-item"><a href="quartos.html" class="nav-link">Quartos</a></li>
+    <li class="nav-item"><a href="lazer.html" class="nav-link">Lazer</a></li>
+    <li class="nav-item"><a href="noticias.html" class="nav-link">Notícias</a></li>
+    <li class="nav-item"><a href="contato.html" class="nav-link active">Cadastre-se</a></li>
+  </ul>
+</header>
+
+<hr>
+
+<main class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="container">
+    <div class="card p-4 shadow-sm bg-light text-dark mx-auto" style="max-width: 500px;">
+      <h2 class="mb-4 text-center">Receba Nossas Promoções!</h2>
+
+      <form id="formCadastro">
+        <div class="mb-3">
+          <label for="nome" class="form-label">Nome</label>
+          <input type="text" id="nome" class="form-control" placeholder="Digite seu nome" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="sobrenome" class="form-label">Sobrenome</label>
+          <input type="text" id="sobrenome" class="form-control" placeholder="Digite seu sobrenome" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">E-mail</label>
+          <input type="email" id="email" class="form-control" placeholder="seuemail@exemplo.com" required>
+        </div>
+
+        <button type="submit" class="btn btn-warning w-100 fw-bold">Cadastrar</button>
+      </form>
+
+      <hr>
+      <div id="resultado" class="mt-3"></div>
+    </div>
+  </div>
+</main>
+
+<hr>
+
+<footer class="text-center text-lg-start text-muted">
+  <section class="d-flex flex-column flex-lg-row align-items-center justify-content-center justify-content-lg-between p-4 border-bottom border-light">
+
+    <div class="mb-3 mb-lg-0 me-lg-5">
+      <span class="me-3">Conecte-se conosco nas redes sociais:</span>
+    </div>
+
+    <div class="social-icons">
+      <a href="https://www.facebook.com/tradehoteljf/?locale=pt_BR" class="me-4 text-reset" title="Facebook">
+        <i class="fab fa-facebook-f me-2"></i>
+      </a>
+      <a href="https://www.instagram.com/tradehotel" class="me-4 text-reset" title="Instagram">
+        <i class="fab fa-instagram me-2"></i>
+      </a>
+      <a href="https://www.linkedin.com/company/tradejf/?originalSubdomain=br" class="me-4 text-reset" title="LinkedIn">
+        <i class="fab fa-linkedin me-2"></i>
+      </a>
+    </div>
+  </section>
+
+  <section class="py-4">
+    <div class="container text-center text-md-start">
+      <div class="row">
+        <div class="col-md-3"><h6>Hotel Aurora</h6><p>Tradição e conforto desde 1985.</p></div>
+        <div class="col-md-2"><h6>Links Rápidos</h6><p><a href="quartos.html">Acomodações</a></p><p><a href="lazer.html">Lazer</a></p></div>
+        <div class="col-md-3"><h6>Ajuda</h6><p><a href="contato.html">Contato</a></p></div>
+        <div class="col-md-4"><h6>Contato</h6><p>📧 contato@hotelAurora.com</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="copyright text-center">© 2025 Hotel Aurora — Todos os direitos reservados.</div>
+</footer>
+
+<script src="https://kit.fontawesome.com/a2e0c6d6a0.js" crossorigin="anonymous"></script>
+<script src="script.js"></script>
+</body>
+</html>
