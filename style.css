@@ -1,310 +1,470 @@
 /* =============================
-   STYLE.CSS — Hotel Aurora (final corrigido)
+   STYLE.CSS — Hotel Aurora (FINAL)
    ============================= */
+
+/* Fonte obrigatória para o componente de login/cadastro (NO TOPO) */
+@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,800,900');
 
 /* ======== PALETA ======== */
 :root {
-  --cor-principal: #2a9d8f;
-  --cor-secundaria: #2c3e50;
-  --cor-destaque: #f4a261;
-  --cor-fundo: #000;
-  --cor-texto: #f1f1f1;
+  --cor-principal: #2a9d8f; /* Ciano/Verde Azulado */
+  --cor-secundaria: #2c3e50; /* Azul Escuro */
+  --cor-destaque: #f4a261; /* Laranja/Pêssego */
+  --cor-fundo: #ff7b00; /* BODY LARANJA */
+  --cor-texto: #f1f1f1; /* Branco/Claro */
   --cor-branca: #fff;
 }
 
 /* ======== GERAL ======== */
 body {
-  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
   background-color: var(--cor-fundo);
-  color: var(--cor-texto);
   margin: 0;
-  line-height: 1.6;
+  color: var(--cor-texto);
+}
+
+/* ======== MAIN + SECTION PRETOS ======== */
+main.container > section.section,
+section.section {
+  background-color: #000;
+  color: var(--cor-branca);
+  margin: 30px auto;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
 }
 
 /* ======== HEADER ======== */
 header {
   background-color: #111 !important;
-  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 25px;
 }
 
-header h1 a {
-  text-decoration: none;
-  color: var(--cor-branca);
+header a {
+  color: white !important;
   font-weight: bold;
 }
 
-header h1 a:hover {
-  color: var(--cor-destaque);
+header a:hover {
+  color: var(--cor-destaque) !important;
 }
 
 .nav-pills .nav-link {
   color: var(--cor-branca) !important;
-  font-weight: 500;
-  transition: 0.3s ease;
+  transition: 0.3s;
 }
 
 .nav-pills .nav-link:hover {
   color: var(--cor-destaque) !important;
-  background-color: transparent;
 }
 
 .nav-pills .nav-link.active {
   background-color: var(--cor-principal) !important;
+}
+
+/* ======== FOOTER ======== */
+footer {
+  background-color: #111;
+  color: var(--cor-branca);
+  margin-top: 40px;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+footer * {
   color: var(--cor-branca) !important;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+footer a:hover {
+  color: var(--cor-destaque) !important;
 }
 
 /* ======== HR ======== */
 hr {
   border: 1px solid var(--cor-destaque);
-  margin: 20px 0;
+  margin: 25px 0;
 }
 
-/* ======== LETREIRO HOME ======== */
-.marquee-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100px;
+/* ==========================================================
+   LETREIRO ANIMADO VERTICAL (SUBSTITUI O MARQUEE)
+   ========================================================== */
+.vertical-marquee {
+  height: 55px;
   overflow: hidden;
-  margin-top: 10px;
-  margin-bottom: 20px;
+  position: relative;
+  margin-bottom: 25px;
 }
 
 .marquee-text {
-  color: var(--cor-destaque);
-  font-weight: bold;
-  font-size: 1.5em;
-  animation: subirDescer 4s infinite ease-in-out;
-}
-
-@keyframes subirDescer {
-  0% { transform: translateY(40px); }
-  50% { transform: translateY(-40px); }
-  100% { transform: translateY(40px); }
-}
-
-/* ======== SEÇÕES ======== */
-.section {
-  background-color: #121212;
-  margin-bottom: 25px;
-  padding: 30px;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.05);
-}
-
-.section h2 {
-  color: var(--cor-destaque);
-  border-bottom: 2px solid var(--cor-principal);
-  padding-bottom: 10px;
-  margin-top: 0;
-}
-
-.facade-image {
+  position: absolute;
   width: 100%;
-  border-radius: 8px;
+  animation: marqueeMove 5s linear infinite;
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--cor-branca);
+  font-weight: bold;
+}
+
+@keyframes marqueeMove {
+  0%   { top: 55px; opacity: 0; }
+  10%  { opacity: 1; }
+  50%  { top: 0; opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: -55px; opacity: 0; }
+}
+
+/* ==========================================================
+   IMAGENS – SEM VAZAR + ESPAÇAMENTO
+   ========================================================== */
+.img-card {
   margin-bottom: 20px;
 }
 
-.photo-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 15px;
-}
-
-.photo-gallery img {
+.img-card img {
   width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 8px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.photo-gallery a:hover img {
-  transform: scale(1.05);
-  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
-}
-
-/* ======== BOTÕES ======== */
-.btn-custom,
-.cta-button {
-  background-color: var(--cor-principal);
-  color: var(--cor-branca);
-  font-weight: bold;
-  border: none;
-  border-radius: 6px;
-  padding: 12px 20px;
-  transition: 0.3s;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.btn-custom:hover,
-.cta-button:hover {
-  background-color: var(--cor-destaque);
-  color: var(--cor-fundo);
-}
-
-/* ======== FOOTER ======== */
-footer {
-  background-color: #111 !important;
-  color: var(--cor-branca) !important;
-  padding-top: 40px;
-}
-
-/* Garante que NENHUM estilo do Bootstrap sobreponha */
-footer *,
-footer a,
-footer span,
-footer p,
-footer h6 {
-  color: var(--cor-branca) !important;
-}
-
-footer a {
-  text-decoration: none;
-}
-
-footer a:hover {
-  color: var(--cor-destaque) !important;
-  text-decoration: underline;
-}
-
-footer h6 {
-  color: var(--cor-principal) !important;
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-
-footer .copyright {
-  background-color: #000;
-  color: #ccc !important;
-  padding: 15px;
-  font-size: 0.9em;
-  margin-top: 20px;
-}
-
-/* ======== FORMULÁRIO (contato.html) ======== */
-.form-container {
-  background-color: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-  padding: 40px;
-  width: 100%;
-  max-width: 550px;
-  text-align: center;
-  color: #000;
-}
-
-.form-container h2 {
-  color: #1a535c;
-  font-size: 1.8em;
-  margin-bottom: 15px;
-}
-
-.form-container p {
-  color: #555;
-  font-size: 1.1em;
-  margin-bottom: 30px;
-}
-
-.form-group label {
-  font-weight: bold;
-  margin-bottom: 8px;
-  color: #333;
-}
-
-.form-group input {
-  padding: 12px 15px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  font-size: 1em;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.form-group input:focus {
-  outline: none;
-  border-color: #2a9d8f;
-  box-shadow: 0 0 5px rgba(42, 157, 143, 0.5);
-}
-
-/* ======== RESULTADO (JS) ======== */
-#resultado {
-  background-color: #fff;
-  border-radius: 8px;
-  padding: 15px;
-  margin-top: 15px;
-  font-size: 1rem;
-  color: #222;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-/* ======== IMAGENS PADRONIZADAS (820x312) ======== */
-.service-card,
-.room-card {
-  display: block;
   max-width: 820px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.service-card img,
-.room-card img {
-  width: 820px;
   height: 312px;
   object-fit: cover;
   display: block;
-  border-radius: 6px 6px 0 0;
+  margin: auto;
+  border-radius: 10px;
 }
 
-/* ======== RESPONSIVIDADE ======== */
-@media (max-width: 900px) {
-  .service-card,
-  .room-card {
-    max-width: 100%;
-    padding-left: 12px;
-    padding-right: 12px;
-  }
+.gallery-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
 
-  .service-card img,
-  .room-card img {
+@media (max-width: 900px) {
+  .img-card img {
     width: 100%;
     height: auto;
     aspect-ratio: 820 / 312;
   }
 }
 
-
-/* Página de notícias */
-body.pagina-noticias {
-  background-color: #FF8000 !important;
-}
-
-.news-intro {
-  color: #fff;
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-}
-
+/* ==========================================================
+   NEWS PAGE (NOTÍCIAS)
+   ========================================================== */
 .news-img {
   width: 100%;
-  border-radius: 8px;
-  height: 180px;
+  max-width: 820px;
+  height: 312px;
   object-fit: cover;
-  transition: transform 0.2s ease;
-  cursor: pointer;
-}
-
-.news-img:hover {
-  transform: scale(1.03);
-}
-
-.news-link {
-  text-decoration: none;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 10px auto;
 }
 
 .news-title {
-  margin-top: 8px;
-  font-weight: 600;
-  color: #fff;
+  color: var(--cor-branca);
+  font-size: 1.1rem;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.news-link:hover .news-title {
+  color: var(--cor-destaque);
+}
+
+@media (max-width: 900px) {
+  .news-img {
+    height: auto;
+    aspect-ratio: 820/312;
+  }
+}
+
+/* ==========================================================
+   CARDS — LAZER & QUARTOS
+   ========================================================== */
+.card {
+  margin: auto;
+  background-color: #111;
+  color: var(--cor-branca);
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+.card img {
+  width: 100%;
+  height: 312px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+}
+
+/* ==========================================================
+   FORMULÁRIO GERAL (Manter estilos base)
+   ========================================================== */
+#resultado {
+  background-color: var(--cor-branca);
+  color: var(--cor-secundaria);
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* ==========================================================
+   RESPONSIVIDADE GERAL
+   ========================================================== */
+@media (max-width: 768px) {
+  header {
+    text-align: center;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-pills {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================
+   LOGIN/CADASTRO 3D CARD (contato.html) - VERSÃO FINAL ESTILIZADA
+   ========================================================== */
+
+/* Garante que a fonte Poppins seja usada no card */
+.login-signup-section * {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Reseta estilos da seção que o componente usa */
+.login-signup-section {
+    margin: 0 !important;
+    box-shadow: none !important;
+    min-height: 100vh; 
+}
+.full-height{
+    min-height: 100vh;
+}
+
+/* Oculta o logo extra do componente original */
+.logo {
+    display: none !important;
+}
+
+/* Configuração dos títulos Log In / Sign Up */
+h6 span{
+  display: inline-block; 
+  margin: 0 15px;      
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Oculta o checkbox real */
+[type="checkbox"]:checked,
+[type="checkbox"]:not(:checked){
+    position: absolute;
+    left: -9999px;
+}
+
+/* Estiliza o toggle (o background que move) */
+.checkbox:checked + label,
+.checkbox:not(:checked) + label{
+    position: relative;
+    display: block;
+    text-align: center;
+    width: 60px;
+    height: 16px;
+    border-radius: 8px;
+    padding: 0;
+    margin: 10px auto;
+    cursor: pointer;
+    background-color: var(--cor-destaque); /* Fundo: Laranja/Pêssego */
+}
+
+/* Estiliza o pino do toggle (o círculo que se move) */
+.checkbox:checked + label:before,
+.checkbox:not(:checked) + label:before{
+    position: absolute;
+    display: block;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--cor-destaque); /* Ícone: Laranja/Pêssego */
+    background-color: var(--cor-secundaria); /* Pino: Azul Escuro */
+    font-family: 'unicons';
+    content: ''; /* Ícone padrão (Log In: user-alt) */
+    z-index: 20;
+    top: -10px;
+    left: -10px;
+    line-height: 36px;
+    text-align: center;
+    font-size: 24px;
+    transition: all 0.5s ease;
+}
+.checkbox:checked + label:before {
+    /* CORREÇÃO: Remove a rotação bugada, apenas translada */
+    transform: translateX(44px); 
+    /* CORREÇÃO: Ícone "Sign Up" (user-plus) */
+    content: ''; 
+    font-size: 24px; 
+}
+
+/* Links de texto (Esqueceu a senha) */
+.link {
+    color: var(--cor-texto);
+}
+.link:hover {
+    color: var(--cor-destaque);
+}
+
+/* Estilos 3D Card e Transição */
+.card-3d-wrap {
+    position: relative;
+    width: 440px;
+    max-width: 100%;
+    height: 440px; 
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    perspective: 800px;
+    margin-top: 60px;
+}
+.card-3d-wrapper {
+    width: 100%;
+    height: 100%;
+    position:absolute;	
+    top: 0;
+    left: 0;	
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    transition: all 600ms ease-out;	
+}
+.card-front, .card-back {
+    width: 100%;
+    height: 100%;
+    background-color: #111; 
+    background-image: none; 
+    position: absolute;
+    border-radius: 6px;
+    left: 0;
+    top: 0;
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    -o-backface-visibility: hidden;
+    backface-visibility: hidden;
+    box-shadow: 0 4px 12px 0 rgba(0,0,0,.6); 
+}
+.card-back {
+    transform: rotateY(180deg);
+}
+.checkbox:checked ~ .card-3d-wrap .card-3d-wrapper {
+    transform: rotateY(180deg);
+}
+.center-wrap{
+    position: absolute;
+    width: 100%;
+    padding: 0 35px;
+    top: 50%;
+    left: 0;
+    transform: translate3d(0, -50%, 35px) perspective(100px);
+    z-index: 20;
+    display: block;
+}
+h4 {
+    color: var(--cor-branca);
+    font-weight: 600;
+}
+
+
+/* Estilos dos Formulários Input */
+.form-group{	
+    position: relative;
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+.form-style {
+    padding: 13px 20px;
+    padding-left: 55px;
+    height: 48px;
+    width: 100%;
+    font-weight: 500;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.5px;
+    outline: none;
+    color: var(--cor-texto); 
+    background-color: #000; 
+    border: none;
+    transition: all 200ms linear;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,.4);
+}
+.form-style:focus, .form-style:active {
+    border: none;
+    outline: none;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,.4);
+}
+
+.input-icon {
+    position: absolute;
+    top: 0;
+    left: 18px;
+    height: 48px;
+    font-size: 24px;
+    line-height: 48px;
+    text-align: left;
+    color: var(--cor-destaque); 
+    z-index: 2; /* Garante que o ícone fique acima do input */
+    transition: all 200ms linear;
+}
+
+/* Placeholder */
+.form-group input:-ms-input-placeholder,
+.form-group input::-moz-placeholder,
+.form-group input:-moz-placeholder,
+.form-group input::-webkit-input-placeholder {
+    color: var(--cor-texto);
+    opacity: 0.7;
+}
+
+/* Estilos do Botão */
+.btn-login, .btn-signup {
+    border-radius: 4px;
+    height: 44px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 200ms linear;
+    padding: 0 30px;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background-color: var(--cor-principal); 
+    color: var(--cor-secundaria); 
+    box-shadow: 0 8px 24px 0 rgba(42,157,143,.3);
+}
+.btn-login:hover, .btn-signup:hover {	
+    background-color: var(--cor-destaque); 
+    color: var(--cor-secundaria); 
+    box-shadow: 0 8px 24px 0 rgba(244,162,97,.3); 
+}
+
+/* Estilos de Alerta para o JS */
+#resultado {
+    background-color: var(--cor-branca);
+    color: var(--cor-secundaria);
+    text-align: left;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.alert-success {
+    background-color: var(--cor-principal);
+    color: var(--cor-texto);
+    border-color: var(--cor-principal);
+}
+.alert-danger {
+    background-color: var(--cor-destaque);
+    color: var(--cor-secundaria);
+    border-color: var(--cor-destaque);
 }

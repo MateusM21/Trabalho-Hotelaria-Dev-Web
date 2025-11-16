@@ -1,129 +1,96 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hotel Aurora - Tradição e Conforto</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Aurora - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <main class="container">
 <section class="section">
 
-<header class="d-flex justify-content-center py-3 border-bottom">
-    <a href="index.html" class="text-decoration-none text-white fs-4 fw-bold me-3">Hotel Aurora</a>
-  <ul class="nav nav-pills">
-    <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
-    <li class="nav-item"><a href="quartos.html" class="nav-link">Quartos</a></li>
-    <li class="nav-item"><a href="lazer.html" class="nav-link">Lazer</a></li>
-    <li class="nav-item"><a href="noticias.html" class="nav-link">Notícias</a></li>
-    <li class="nav-item"><a href="contato.html" class="nav-link">Cadastre-se</a></li>
-  </ul>
+<!-- ======== HEADER ======== -->
+<header class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+    <a href="index.html" class="text-decoration-none fs-3">Hotel Aurora</a>
+
+    <ul class="nav nav-pills mt-3 mt-md-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="quartos.html">Quartos</a></li>
+        <li class="nav-item"><a class="nav-link" href="lazer.html">Lazer</a></li>
+        <li class="nav-item"><a class="nav-link" href="noticias.html">Notícias</a></li>
+        <li class="nav-item"><a class="nav-link" href="contato.html">Cadastre-se</a></li>
+    </ul>
 </header>
 
 <hr>
 
-<div class="marquee-container">
-  <div class="marquee-text">
-    <font face="Arial" color="white"><b>🎉 Bem-vindo ao Hotel Aurora! Promoções exclusivas neste mês! 🎉</b></font>
-  </div>
+<!-- ======== LETREIRO ANIMADO ======== -->
+<div class="vertical-marquee">
+    <div class="marquee-text">
+        🎉 Bem-vindo ao Hotel Aurora — Conforto, lazer e elegância. 🎉
+    </div>
 </div>
 
-<main class="container">
-    <section class="section">
+<!-- ======== IMAGEM PRINCIPAL ======== -->
+<div class="img-card">
+    <img src="img/fachada.jpg" alt="Fachada do Hotel Aurora">
+</div>
 
-   <section class="section">
-            <h2>Bem-vindo ao nosso refúgio</h2>
-            <img class="facade-image" src="img/fachada.jpg" alt="Foto da fachada do Hotel Aurora">
-            <p>Descubra um lugar onde cada detalhe é pensado para o seu bem-estar. O Hotel Aurora combina a elegância de sua história com as comodidades que você precisa para uma estadia perfeita, seja a negócios ou a lazer.</p>
-    </section>
+<!-- ======== SEÇÃO SOBRE ======== -->
+<h2 class="mt-4">Sobre Nós</h2>
+<p>
+    O Hotel Aurora combina tradição, conforto e elegância desde 1985. Localizado no coração da cidade,
+    é ideal para quem busca tranquilidade, lazer ou viagens de negócios. Possuímos piscina térmica,
+    restaurante exclusivo, academia moderna e suítes totalmente equipadas para sua melhor experiência.
+</p>
 
-  <section class="section location-info">
-            <h2>Nossa História e Localização</h2>
-            <p><strong>Fundado em 1985</strong>, o Hotel Aurora é um marco na hospitalidade da cidade, evoluindo ao longo das décadas para oferecer sempre o melhor serviço.</p>
-            <p>📍 Estamos localizados no coração da cidade, em: <br><strong>Avenida dos Viajantes, 123 - Centro, Cidade Feliz - CF</strong></p>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14785.83359681335!2d-43.36444655480544!3d-22.0881987625126!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x989b1b633fffff%3A0x4b78e58f3150e7e4!2sJuiz%20de%20Fora%2C%20MG!5e0!3m2!1spt-BR!2sbr!4v1731052026362!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </section>
+<!-- ======== GALERIA HISTÓRICA ======== -->
+<h2 class="mt-5">Interior Histórico</h2>
 
-    <section class="section">
-            <h2>Viagem no Tempo: Nosso Interior Histórico</h2>
-            <div class="photo-gallery">
-                <img src="img/hall.jpg" alt="Foto histórica do lobby do hotel">
-                <img src="img/restaurante.jpg" alt="Foto histórica do restaurante do hotel">
-                <img src="img/elevador.png" alt="Foto histórica do elevador do hotel">
-            </div>
-        </section>
+<div class="gallery-row">
+    <div class="img-card"><img src="img/hall.jpg" alt="Hall do hotel"></div>
+    <div class="img-card"><img src="img/restaurante.jpg" alt="Restaurante do hotel"></div>
+    <div class="img-card"><img src="img/elevador.png" alt="Elevador antigo"></div>
+</div>
 
-  <section class="section">
-            <h2>Lazer e Relaxamento</h2>
-            <a href="lazer.html">
-                <div class="photo-gallery">
-                <img src="img/piscina2.jpg" >
-                <img src="img/piscina3.jpg" >
-            </div>
-            </a>
-        </section>
+<!-- ======== LAZER ======== -->
+<h2 class="mt-5">Lazer e Relaxamento</h2>
+<div class="gallery-row">
+    <div class="img-card"><img src="img/piscina2.jpg" alt="Piscina 1"></div>
+    <div class="img-card"><img src="img/piscina3.jpg" alt="Piscina 2"></div>
+</div>
 
-     <section class="section">
-            <h2>Nossas Acomodações</h2>
-            <p>Oferecemos uma variedade de quartos e suítes para atender perfeitamente às suas necessidades. Conforto, elegância e funcionalidade em cada detalhe. <strong>Clique em qualquer imagem para ver todos os detalhes e preços.</strong></p>
-            <div class="photo-gallery">
-                <a href="quartos.html"><img src="img/quarto-quenn.jpg" alt="Foto do interior do Quarto Standard"></a>
-                <a href="quartos.html"><img src="img/quarto-king.jpg" alt="Foto do interior da Suíte Executiva"></a>
-                <a href="quartos.html"><img src="img/quarto-2-camas.jpg" alt="Foto do interior do Quarto Família"></a>
-            </div>
-            <br>
-            <a href="quartos.html" style="text-decoration: none; background-color: #2a9d8f; color: white; padding: 12px 20px; border-radius: 5px; font-weight: bold; display: inline-block;">Ver todas as acomodações</a>
-        </section>
+<!-- ======== ACOMODAÇÕES ======== -->
+<h2 class="mt-5">Acomodações</h2>
+<p>
+    Escolha entre uma variedade de quartos e suítes planejadas para todas as necessidades.
+    Clique em qualquer imagem para ver preços e detalhes completos.
+</p>
 
-        <!-- 🔽 TABELA DE HORÁRIOS ADICIONADA AQUI 🔽 -->
-        <section class="section">
-          <h2>Horários de Funcionamento</h2>
-          <p>Confira nossos horários de atendimento e serviços disponíveis:</p>
+<div class="gallery-row">
+    <a href="quartos.html" class="img-card"><img src="img/quarto-quenn.jpg" alt="Quarto Queen"></a>
+    <a href="quartos.html" class="img-card"><img src="img/quarto-king.jpg" alt="Suíte King"></a>
+    <a href="quartos.html" class="img-card"><img src="img/quarto-2-camas.jpg" alt="Quarto Família"></a>
+</div>
 
-          <table class="table table-striped table-bordered text-center align-middle">
-            <thead class="table-dark">
-              <tr>
-                <th>Serviço</th>
-                <th>Segunda a Sexta</th>
-                <th>Sábado</th>
-                <th>Domingo</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Recepção</td>
-                <td>24 horas</td>
-                <td>24 horas</td>
-                <td>24 horas</td>
-              </tr>
-              <tr>
-                <td>Restaurante</td>
-                <td>06h às 22h</td>
-                <td>07h às 23h</td>
-                <td>07h às 21h</td>
-              </tr>
-              <tr>
-                <td>Piscina</td>
-                <td>08h às 20h</td>
-                <td>08h às 20h</td>
-                <td>08h às 18h</td>
-              </tr>
-              <tr>
-                <td>Spa & Bem-Estar</td>
-                <td>09h às 19h</td>
-                <td>09h às 18h</td>
-                <td>Fechado</td>
-              </tr>
-              <tr>
-                <td>Academia</td>
-                <td>06h às 22h</td>
-                <td>07h às 20h</td>
-                <td>07h às 18h</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-        <!
+<!-- ======== BOTÃO ======== -->
+<div class="text-center mt-3">
+    <a href="quartos.html" class="btn btn-success fw-bold px-4 py-2">Ver todas as acomodações</a>
+</div>
+
+<hr>
+
+<!-- ======== FOOTER ======== -->
+<footer class="mt-5 text-center">
+    <p>© 2025 Hotel Aurora — Todos os direitos reservados</p>
+</footer>
+
+</section>
+</main>
+
+</body>
+</html>
